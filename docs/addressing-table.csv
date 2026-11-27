@@ -1,0 +1,35 @@
+Device,Interface_or_Port,VLAN,Subnet,IP,Gateway,Mode_or_Service,Notes
+R1,GigabitEthernet0/0,"10,20,30",Multiple,,,802.1Q trunk,EXAMPLE ONLY - VLAN subinterface parent
+R1,GigabitEthernet0/0.10,10,192.168.10.0/24,192.168.10.1,,Router-on-a-stick and DHCP relay,EXAMPLE ONLY - Staff gateway
+R1,GigabitEthernet0/0.20,20,192.168.20.0/24,192.168.20.1,,Router-on-a-stick and DHCP relay,EXAMPLE ONLY - Guest gateway
+R1,GigabitEthernet0/0.30,30,192.168.30.0/24,192.168.30.1,,Router-on-a-stick and DHCP relay,EXAMPLE ONLY - Management gateway
+R1,GigabitEthernet0/1,Not assigned,10.255.0.0/30,10.255.0.1,,OSPF transit,EXAMPLE ONLY - Link to R2
+R1,Loopback0,Not assigned,10.255.255.1/32,10.255.255.1,,OSPF router ID,EXAMPLE ONLY - Router loopback
+R2,GigabitEthernet0/0,Not assigned,10.255.0.0/30,10.255.0.2,,OSPF transit and NAT inside,EXAMPLE ONLY - Link to R1
+R2,Loopback0,Not assigned,10.255.255.2/32,10.255.255.2,,OSPF router ID,EXAMPLE ONLY - Router loopback
+R2,GigabitEthernet0/1,Not assigned,172.31.255.0/30,172.31.255.1,,NAT outside,EXAMPLE ONLY - Simulated WAN gateway
+SW1,GigabitEthernet1/0/1,"10,20,30",Multiple,,,802.1Q trunk,EXAMPLE ONLY - Link to R1; native VLAN 999
+SW1,GigabitEthernet1/0/2,"10,20,30",Multiple,,,802.1Q trunk,EXAMPLE ONLY - Link to SW2; native VLAN 999
+SW1,Vlan30,30,192.168.30.0/24,192.168.30.2,192.168.30.1,Switch management,EXAMPLE ONLY - SW1 SVI
+SW1,GigabitEthernet1/0/3,10,192.168.10.0/24,,,Access port,EXAMPLE ONLY - Staff-PC1
+SW1,GigabitEthernet1/0/4,10,192.168.10.0/24,,,Access port,EXAMPLE ONLY - Staff-PC2
+SW1,GigabitEthernet1/0/5,20,192.168.20.0/24,,,Access port,EXAMPLE ONLY - Guest-PC1
+SW1,GigabitEthernet1/0/6,10,192.168.10.0/24,,,Access port,EXAMPLE ONLY - Printer
+SW1,GigabitEthernet1/0/7,30,192.168.30.0/24,,,Access port,EXAMPLE ONLY - DHCP and DNS server
+SW1,GigabitEthernet1/0/8,30,192.168.30.0/24,,,Access port,EXAMPLE ONLY - Admin-PC
+SW2,GigabitEthernet1/0/1,"10,20,30",Multiple,,,802.1Q trunk,EXAMPLE ONLY - Link to SW1; native VLAN 999
+SW2,Vlan30,30,192.168.30.0/24,192.168.30.3,192.168.30.1,Switch management,EXAMPLE ONLY - SW2 SVI
+SW2,GigabitEthernet1/0/2,10,192.168.10.0/24,,,Access port,EXAMPLE ONLY - Staff-PC3
+SW2,GigabitEthernet1/0/3,20,192.168.20.0/24,,,Access port,EXAMPLE ONLY - Guest-PC2
+Staff-PC1,FastEthernet0,10,192.168.10.0/24,192.168.10.101,192.168.10.1,DHCP client,EXAMPLE ONLY - Planned lease from pool 192.168.10.100-110
+Staff-PC2,FastEthernet0,10,192.168.10.0/24,192.168.10.102,192.168.10.1,DHCP client,EXAMPLE ONLY - Planned lease from pool 192.168.10.100-110
+Staff-PC3,FastEthernet0,10,192.168.10.0/24,192.168.10.103,192.168.10.1,DHCP client,EXAMPLE ONLY - Planned lease from pool 192.168.10.100-110
+Guest-PC1,FastEthernet0,20,192.168.20.0/24,192.168.20.101,192.168.20.1,DHCP client,EXAMPLE ONLY - Planned lease from pool 192.168.20.100-110
+Guest-PC2,FastEthernet0,20,192.168.20.0/24,192.168.20.102,192.168.20.1,DHCP client,EXAMPLE ONLY - Planned lease from pool 192.168.20.100-110
+Printer,FastEthernet0,10,192.168.10.0/24,192.168.10.10,192.168.10.1,Static,EXAMPLE ONLY - Staff print service
+Admin-PC,FastEthernet0,30,192.168.30.0/24,192.168.30.100,192.168.30.1,Static,EXAMPLE ONLY - Management test host
+SERVICES,FastEthernet0,30,192.168.30.0/24,192.168.30.10,192.168.30.1,Static,EXAMPLE ONLY - DHCP and DNS server
+SERVICES,DHCP pool STAFF,10,192.168.10.0/24,192.168.10.100-110,192.168.10.1,DHCP,EXAMPLE ONLY - DNS 192.168.30.10
+SERVICES,DHCP pool GUEST,20,192.168.20.0/24,192.168.20.100-110,192.168.20.1,DHCP,EXAMPLE ONLY - DNS 192.168.30.10
+SERVICES,DNS A record www.lab.test,30,192.168.30.0/24,192.168.30.10,,DNS,EXAMPLE ONLY - Internal test record
+WAN-SERVER,GigabitEthernet0/0,Not assigned,172.31.255.0/30,172.31.255.2,172.31.255.1,HTTP test endpoint,EXAMPLE ONLY - Simulated WAN server
